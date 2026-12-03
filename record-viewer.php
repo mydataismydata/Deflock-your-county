@@ -56,7 +56,7 @@ header("Content-Security-Policy: default-src 'none'; base-uri 'none'; form-actio
     <div class="head rail-head">
       <div class="brand">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        <span>Record Viewer</span>
+        <span class="brand-name"><span>Record</span> <span>Viewer</span></span>
       </div>
       <button type="button" id="open-files" class="btn" title="Open files. They replace the files in this list.">
         <span class="spinner" hidden></span>
