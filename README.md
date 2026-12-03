@@ -29,6 +29,8 @@ candidate-surveys.php  Tiles of every candidate who answered, one candidate's an
                    and the questions alone at /candidate-surveys/questions
 survey.php         The questionnaire a candidate's one-use link opens. Unlisted
 survey-admin.php   Sign-in, invites and moderation for the survey. Unlisted
+record-viewer.php  Opens the emails (.msg), text, CSV, PDF and image files of a records
+                   request in the visitor's browser. Nothing is uploaded
 404.php            Error page, wired up in .htaccess
 router.php         Development only. Reproduces the live URLs under php -S
 docker-compose.yml Development only. Runs the site under real Apache
@@ -49,8 +51,11 @@ includes/
   survey-invite.php  The invite email's default subject and message. Not in git
   .htaccess        Denies web access to this directory
 
-assets/css/site.css   One stylesheet. Design tokens are in :root at the top.
+assets/css/site.css   The site's stylesheet. Design tokens are in :root at the top.
 assets/js/scene-motion.js  Heading reveal, scene brightening, header state, menu.
+assets/js/record-reader.js  Reads .msg files and builds the record viewer's pages.
+                      No network, no page: it runs under Node as well.
+assets/js/record-viewer.js, assets/css/record-viewer.css  The record viewer's page.
 assets/fonts/         Four self-hosted woff2 files. Nothing loads from a CDN.
 assets/img/           The four photographs, as webp.
 .htaccess             Clean URLs, HTTPS redirect, security headers, caching

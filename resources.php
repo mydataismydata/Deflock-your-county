@@ -14,6 +14,15 @@ $blurb = 'Camera maps, legal groundwork, reporting on license plate readers, pub
  */
 $groups = [
     [
+        'id'    => 'viewer',
+        'title' => 'Public Record Viewer',
+        'intro' => 'Use this tool to view emails, text files, pdfs, csv files, and images from a public record request.',
+        'links' => [
+            ['Record Viewer', '/record-viewer',
+             'Opens a record viewer to see one or a set of public records. Nothing for you to install locally, the site only reads the files.'],
+        ],
+    ],
+    [
         'id'    => 'maps',
         'title' => 'Look up your own area',
         'intro' => 'Start with your own plate, then look at what is installed '
@@ -26,8 +35,6 @@ $groups = [
              'Open-source map of license plate reader locations, built on OpenStreetMap data. Adding a camera takes a couple minutes.'],
             ['Atlas of Surveillance', 'https://atlasofsurveillance.org',
              'Documents police technology by agency, from EFF and the Reynolds School of Journalism at the University of Nevada, Reno. Useful for finding what else your department runs.'],
-            ['OpenStreetMap', 'https://www.openstreetmap.org',
-             'The underlying map. DeFlock submissions land here, so an edit outlives any one project.'],
         ],
     ],
     [
@@ -94,7 +101,8 @@ $groups = [
 
 // The county block lives in place.php so a fork rewrites one file. It sits
 // after the national material and before the self-defense links.
-array_splice($groups, 4, 0, [LOCAL_RESOURCES]);
+$selfDefense = array_search('selfdefense', array_column($groups, 'id'), true);
+array_splice($groups, $selfDefense, 0, [LOCAL_RESOURCES]);
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -135,7 +143,7 @@ require __DIR__ . '/includes/header.php';
     <ul class="rows mt-m">
 <?php foreach ($group['links'] as [$label, $url, $note]): ?>
       <li>
-        <a class="row-name" href="<?= e($url) ?>" rel="noopener"><?= e($label) ?>
+        <a class="row-name" href="<?= e($url) ?>" target="_blank" rel="noopener"><?= e($label) ?><span class="visually-hidden"> (opens in a new tab)</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </a>
         <p><?= e($note) ?></p>
