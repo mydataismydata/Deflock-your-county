@@ -796,7 +796,6 @@ a.row-name:hover svg { opacity: 1; transform: translate(2px, -2px); }
   }
   html { scroll-behavior: auto; }
   .drift { animation: none; }
-  .lensring { display: none; }
   [data-reveal][data-reveal-ready]:not([data-reveal-done]) .word { opacity: 1; transform: none; }
 }
 
@@ -805,14 +804,44 @@ a.row-name:hover svg { opacity: 1; transform: translate(2px, -2px); }
    attribute would be dropped. Every offset, mask and mono block below would
    have been one in the prototypes. */
 
-/* Home hero. The pole stands on the right and its left edge dissolves into the
-   page, so the heading has black to sit on rather than a straight cut. */
-.scene__media--pole {
-  inset: 0 0 0 auto;
-  width: 70%;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%);
-          mask-image: linear-gradient(to right, transparent 0, #000 22%);
+/* Home hero. A street map with a camera on every street, drawn on two
+   canvases by assets/js/street-map.js: the streets and the cameras at rest on
+   the first, the glow of the cameras that are lit on the second. Both fade in
+   once the streets have loaded. With scripting off the hero is plain black. */
+.scene__media--map { opacity: 1; }
+.street-map__layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
 }
+.scene__media--map[data-ready] .street-map__layer { opacity: 1; }
+
+/* The map is thickest on the right. The scrim darkens the left as well as the
+   top and bottom, so the headline and the paragraph sit on near-black. */
+.scene__scrim--map {
+  background:
+    linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 38%, rgba(0,0,0,0) 62%),
+    linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.1) 70%, rgba(0,0,0,0.7));
+}
+
+/* Where the streets come from. The data's licence requires this credit
+   wherever the map is shown. */
+.map-credit {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.625rem;
+  z-index: 20;
+  margin: 0;
+  font-size: var(--t-mono);
+  line-height: 1.4;
+  color: var(--ink-50);
+}
+.map-credit a { color: inherit; }
+.map-credit a:hover { color: var(--ink-80); }
 
 /* The court. Its vignette is baked into the file, so it needs no mask, only
    placing: centred vertically, starting about under the word "program". */
@@ -949,54 +978,6 @@ a.row-name:hover svg { opacity: 1; transform: translate(2px, -2px); }
         rgba(0, 0, 0, 0.7) 55%,
         #000 100%);
   }
-}
-
-/* The arc that traces the lens of the plate reader on the home page.
-
-   It has to land on the lens at every window size, and the photograph behind
-   it is cropped by object-fit: cover. An SVG with the image's own dimensions
-   as its viewBox and preserveAspectRatio="xMidYMid slice" crops by exactly the
-   same rule, so a circle drawn at the lens's coordinates in the photograph
-   stays on the lens without any script measuring anything.
-
-   It runs the drift as well, so it moves with the picture rather than sliding
-   across it. Both belong to one animation declaration on purpose: .drift and
-   this rule both set the animation shorthand, so putting the class in the
-   markup would have silently replaced one with the other. */
-.lensring {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 70%;
-  height: 100%;
-  pointer-events: none;
-  transform-origin: 65% 40%;
-  animation:
-    lensring-cycle 13s ease-in-out infinite,
-    drift 70s ease-in-out infinite alternate;
-}
-.lensring__arc {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 3;
-  stroke-linecap: round;
-  /* The path carries pathLength="100", so this is a percentage of the way
-     round whatever size it is: about a fifth, which reads as a sweep rather
-     than a ring. Changing the radius needs no change here. */
-  stroke-dasharray: 22 78;
-  stroke-dashoffset: 0;
-  /* The sweep travels along the path rather than riding a rotation of it. The
-     path is not a circle, so rotating the element would carry the flattened
-     quadrant round with it instead of leaving it on the lens. */
-  animation: lensring-spin 3.4s linear infinite;
-}
-@keyframes lensring-spin { to { stroke-dashoffset: -100; } }
-
-/* Four seconds on, nine off. It should look like something the camera does
-   now and then, not like a loading spinner. */
-@keyframes lensring-cycle {
-  0%, 6%    { opacity: 0; }
-  15%, 33%  { opacity: 0.5; }
-  42%, 100% { opacity: 0; }
 }
 
 /* A scene still waiting for its photograph. It holds the shape and prints the

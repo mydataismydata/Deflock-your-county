@@ -37,6 +37,7 @@ docker-compose.yml Development only. Runs the site under real Apache
 docker/            The image for that container, and the captured-mail drop
 tools/
   survey-admin.php Command line only. Adds, changes and removes survey admins
+  hero-streets.php Command line only. Builds the home page's street map from OpenStreetMap
 data/              Created on the host by the survey. Never in git, never deployed
 
 includes/
@@ -53,6 +54,8 @@ includes/
 
 assets/css/site.css   The site's stylesheet. Design tokens are in :root at the top.
 assets/js/scene-motion.js  Heading reveal, scene brightening, header state, menu.
+assets/js/street-map.js  The home hero's street map and the cameras that light up on it.
+assets/data/hero-streets.txt  The streets that map draws. Built by tools/hero-streets.php.
 assets/js/record-reader.js  Reads .msg files and builds the record viewer's pages.
                       No network, no page: it runs under Node as well.
 assets/js/record-viewer.js, assets/css/record-viewer.css  The record viewer's page.
@@ -369,6 +372,11 @@ What the file holds:
   after the national material and before the self-defense links.
 - **`LEGAL_HELP_NAME` and `LEGAL_HELP_URL`.** Set the URL to an empty string and
   the sentence offering legal intake disappears from the contact page.
+- **`HERO_MAP_FRAME`.** The home page's street map: the latitude and longitude
+  of the frame's centre and its width in kilometres. After changing it, run
+  `php tools/hero-streets.php` to fetch your streets from OpenStreetMap and
+  rewrite `assets/data/hero-streets.txt`. Set `HERO_MAP_FILE` to an empty
+  string and the hero is plain black.
 
 Where one value can be derived from another it already is, so changing `COUNTY`
 also changes the sheriff's office name and the Resources heading.

@@ -38,6 +38,22 @@ const SITE_TAGLINE = COUNTY . ', ' . STATE;
 // in it, rather than in whatever zone the web host happens to run.
 const TIMEZONE = 'America/New_York';
 
+// --------------------------------------------------------- home page map --
+
+// The street map behind the home page's headline, with a camera on every
+// street. tools/hero-streets.php builds the file from OpenStreetMap: run it
+// after changing the frame. The frame is the latitude and longitude of its
+// centre and its width in kilometres. The page keeps the frame's right edge
+// in view and draws fewer streets toward the left, where the text sits, so
+// put the busiest streets right of centre. Set the file to an empty string
+// and the hero is plain black.
+const HERO_MAP_FILE  = '/assets/data/hero-streets.txt';
+const HERO_MAP_FRAME = [29.9011, -81.3491, 8.4];
+
+// Printed in the corner of the map, ahead of the OpenStreetMap credit that
+// the data's licence requires.
+const HERO_MAP_LABEL = 'Streets of ' . COUNTY_SEAT;
+
 // ------------------------------------------------------------ county site --
 
 // The county's own website. Both the label and the address get printed.

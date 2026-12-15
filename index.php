@@ -9,38 +9,28 @@ $blurb = 'Automated license plate readers photograph and log every vehicle that 
        . 'them. ' . SITE_NAME . ' is a county residents group asking the county to shut '
        . 'the program down.';
 
+// The street map behind the headline. place.php can switch it off.
+$scripts = HERO_MAP_FILE === '' ? [] : ['/assets/js/street-map.js'];
+
 require __DIR__ . '/includes/header.php';
 ?>
 
 <!-- ========================================================== hero ==== -->
 <section class="scene" data-scene>
-  <img class="scene__media scene__media--pole drift" src="/assets/img/cameras.webp"
-       alt="A Flock Safety plate reader and a dome camera mounted on a wooden utility pole against a black sky"
-       width="1264" height="848" fetchpriority="high">
-  <!-- The lens of the reader, at its coordinates in the photograph. The viewBox
-       and the slice keep it there at every window size. -->
-  <svg class="lensring" viewBox="0 0 1264 848" preserveAspectRatio="xMidYMid slice"
-       aria-hidden="true" focusable="false">
-    <!-- Radius 47 about (834, 324), in the photograph's own pixels. One unit
-         is a little under one screen pixel at a typical window, so nudge it in
-         ones. The quadrant from three o'clock to six o'clock is a curve rather
-         than an arc: it leaves and rejoins the circle on the hour, and at its
-         midpoint it runs 2 units inside it. The other three quadrants are
-         circular. -->
-    <path class="lensring__arc" pathLength="100"
-          d="M 881 324
-             C 881 346.186 856.186 371 834 371
-             A 47 47 0 0 1 787 324
-             A 47 47 0 0 1 834 277
-             A 47 47 0 0 1 881 324
-             Z"/>
-  </svg>
+<?php if (HERO_MAP_FILE !== ''): ?>
+  <!-- The streets in HERO_MAP_FILE, with a camera on every one. The script
+       draws them on the two canvases; without it the hero is plain black. -->
+  <div class="scene__media scene__media--map" data-street-map="<?= e(asset(HERO_MAP_FILE)) ?>" aria-hidden="true">
+    <canvas class="street-map__layer"></canvas>
+    <canvas class="street-map__layer"></canvas>
+  </div>
+<?php endif; ?>
 
-  <div class="scene__scrim" aria-hidden="true"></div>
+  <div class="scene__scrim scene__scrim--map" aria-hidden="true"></div>
 
   <div class="scene__inner shell shell--narrow">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span> <?= e(SITE_TAGLINE) ?></p>
-    <h1 class="h-scene" data-reveal>You are being <span class="accent">recorded, profiled and tracked</span>.</h1>
+    <h1 class="h-scene" data-reveal>You are being recorded, profiled and tracked.</h1>
     <p class="lede">
       "Automated License Plate Readers", or ALPRs, do not take passive snapshots
       of license plates. They record your plate, your car make and model, your
@@ -55,6 +45,10 @@ require __DIR__ . '/includes/header.php';
       <a class="pill pill--ghost" href="#problem">What ALPRs do</a>
     </div>
   </div>
+
+<?php if (HERO_MAP_FILE !== ''): ?>
+  <p class="map-credit"><?= e(HERO_MAP_LABEL) ?> &middot; <a href="https://www.openstreetmap.org/copyright" rel="noopener">&copy; OpenStreetMap contributors</a></p>
+<?php endif; ?>
 </section>
 
 <!-- ======================================================= problem ==== -->
