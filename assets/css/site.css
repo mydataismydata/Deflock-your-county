@@ -474,7 +474,8 @@ a:hover { color: var(--accent); }
 .h-section { font-size: var(--head-section);  line-height: var(--lh-tight); max-width: 48rem; }
 .h-block   { font-size: var(--head-block);    line-height: 1.2; }
 
-/* The one phrase a page is about. Once per page. */
+/* The one phrase a page is about. Only the About page's heading has one;
+   every other heading is plain white. */
 .accent { color: var(--accent-bright); }
 
 .lede {

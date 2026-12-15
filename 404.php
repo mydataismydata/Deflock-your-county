@@ -15,7 +15,7 @@ require __DIR__ . '/includes/header.php';
 <section class="hero">
   <div class="hero__inner shell">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 404</p>
-    <h1 class="display-1" data-reveal>Nothing at this <span class="accent">address</span>.</h1>
+    <h1 class="display-1" data-reveal>Nothing at this address.</h1>
     <p class="lede lede--lg">
       The page was moved, renamed or never existed. The five pages this site has
       are all in the menu above.

@@ -107,14 +107,14 @@ require __DIR__ . '/includes/header.php';
   <div class="hero__inner shell">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Candidate questionnaire</p>
 <?php if ($state === 'bad'): ?>
-    <h1 class="display-3" data-reveal>This link does not open a <span class="accent">survey</span>.</h1>
+    <h1 class="display-3" data-reveal>This link does not open a survey.</h1>
     <p class="lede lede--lg">
       It may be missing a few characters from the end, or it may have been
       replaced by a newer link. Ask whoever sent it for a new one, or write to
       us through the contact page.
     </p>
 <?php else: ?>
-    <h1 class="display-3" data-reveal>This invitation was <span class="accent">withdrawn</span>.</h1>
+    <h1 class="display-3" data-reveal>This invitation was withdrawn.</h1>
     <p class="lede lede--lg">
       If you still want to answer the questionnaire, write to us through the
       contact page and we will send a new link.
@@ -132,7 +132,7 @@ require __DIR__ . '/includes/header.php';
   <div class="hero__inner shell">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Candidate questionnaire</p>
 <?php if ($done): ?>
-    <h1 class="display-3" data-reveal>Your answers are <span class="accent">in</span>.</h1>
+    <h1 class="display-3" data-reveal>Your answers are in.</h1>
     <p class="lede lede--lg">
       Thank you, <?= e($answered['name']) ?>.
 <?php if ($noCopy): ?>
@@ -143,7 +143,7 @@ require __DIR__ . '/includes/header.php';
 <?php endif; ?>
     </p>
 <?php else: ?>
-    <h1 class="display-3" data-reveal>This survey has been <span class="accent">answered</span>.</h1>
+    <h1 class="display-3" data-reveal>This survey has been answered.</h1>
     <p class="lede lede--lg">
       Answers from <?= e($answered['name'] ?? 'this candidate') ?> arrived on
       <?= e(survey_time((string) ($answered['submitted_at'] ?? ''), 'F j, Y')) ?>.

@@ -21,7 +21,7 @@ require __DIR__ . '/includes/header.php';
 
   <div class="hero__inner shell">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span> The anonymization claim</p>
-    <h1 class="display-1" data-reveal>Anonymized tracking is <span class="accent">still tracking</span>.</h1>
+    <h1 class="display-1" data-reveal>Anonymized tracking is still tracking.</h1>
     <p class="lede lede--lg">
       The claim that this data is truly anonymous, or "scrubbed," is a
       foundational element of the surveillance industry's marketing, designed to

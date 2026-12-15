@@ -116,7 +116,7 @@ require __DIR__ . '/includes/header.php';
 <section class="hero">
   <div class="hero__inner shell">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Contact</p>
-    <h1 class="display-1" data-reveal>Send us <span class="accent">something</span>.</h1>
+    <h1 class="display-1" data-reveal>Send us something.</h1>
     <p class="lede lede--lg">
       Questions, corrections, a camera you spotted, a document an agency sent
       you. It all goes to one inbox read by people who live here.

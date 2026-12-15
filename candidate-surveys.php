@@ -98,7 +98,7 @@ require __DIR__ . '/includes/header.php';
 <section class="hero">
   <div class="hero__inner shell">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Candidate surveys</p>
-    <h1 class="display-1" data-reveal>Where the candidates <span class="accent">stand</span>.</h1>
+    <h1 class="display-1" data-reveal>Where the candidates stand.</h1>
     <p class="lede lede--lg">
       We sent candidates and elected officials one questionnaire on mass
       surveillance: nine yes-or-no questions and one to answer in their own

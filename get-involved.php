@@ -91,7 +91,7 @@ require __DIR__ . '/includes/header.php';
 
   <div class="hero__inner shell">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Get involved</p>
-    <h1 class="display-1" data-reveal><span class="accent">Fifteen minutes</span> is enough to start.</h1>
+    <h1 class="display-1" data-reveal>Fifteen minutes is enough to start.</h1>
     <p class="lede lede--lg">
       One email to one commissioner puts a resident's name on the record against
       a contract that usually passes in silence. Everything on this page is

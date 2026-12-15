@@ -116,7 +116,7 @@ require __DIR__ . '/includes/header.php';
 
   <div class="hero__inner shell">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Resources</p>
-    <h1 class="display-1" data-reveal>Where to read the <span class="accent">primary sources</span>.</h1>
+    <h1 class="display-1" data-reveal>Where to read the primary sources.</h1>
     <p class="lede lede--lg">
       Everything below is created and shared by concerned citizens. It pulls in
       public and crowdsourced data to help understand the scope of surveillance

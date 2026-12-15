@@ -502,7 +502,7 @@ require __DIR__ . '/includes/header.php';
 <section class="hero">
   <div class="hero__inner shell">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Survey admin</p>
-    <h1 class="display-3" data-reveal>Sign <span class="accent">in</span>.</h1>
+    <h1 class="display-3" data-reveal>Sign in.</h1>
   </div>
 </section>
 
@@ -561,7 +561,7 @@ require __DIR__ . '/includes/header.php';
 <section class="hero">
   <div class="hero__inner shell">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Survey admin</p>
-    <h1 class="display-3" data-reveal>Candidate <span class="accent">invites</span>.</h1>
+    <h1 class="display-3" data-reveal>Candidate invites.</h1>
     <p class="lede">
       Signed in as <?= e($admin['login']) ?>. Each invite emails one candidate a
       link that opens the questionnaire once. Their answers are published at
