@@ -20,8 +20,8 @@ attached or need cutting.
 - `CHANNELS` are all empty strings, and nothing reads them any more. The Scene redesign
   dropped the "Follow along" block from Get Involved, which was the last thing that printed
   them. Either fill them in and add a block back, or delete the constant.
-- `MEETINGS` carries the county board dates through 15 December 2026, read from the county
-  calendar on 18 September 2026. Each entry renders as its own block with the weekday
+- `MEETINGS` carries the county board dates from 19 January through 15 June 2027, read from the county's
+  2027 meeting schedule on 20 December 2026. Each entry renders as its own block with the weekday
   worked out from the date, so `when` has to be something `strtotime()` understands.
   Anything it cannot parse still gets a block, printed as written. Top them up when that list runs short. The group holds no
   meetings of its own; add them here if that changes.
@@ -32,8 +32,8 @@ attached or need cutting.
   sheriff. Elected countywide, so check it after each election.
 
 - `BODIES` carries all five commissioners with their office email and office phone, read from
-  the county's district pages on 18 September 2026. Terms expire in 2026 for Districts 2 and 4
-  and in 2028 for Districts 1, 3 and 5, so check the names after each election.
+  the county's district pages on 20 December 2026. Terms expire in 2028 for Districts 1, 3 and 5
+  and in 2030 for Districts 2 and 4, so check the names after each election.
 - The county also publishes a cell number for each commissioner. We list the office line only.
 - `COUNTY_DISTRICT_MAP` points at the precinct map, linked above the list of districts because
   most people do not know which one they live in. Two things about it. It is 9MB, which the

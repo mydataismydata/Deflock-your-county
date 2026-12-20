@@ -117,16 +117,21 @@ const CHANNELS = [
 
 // Upcoming meetings, soonest first. Clear the array to show a standing
 // "nothing scheduled" message instead.
-// The county board dates as the county calendar listed them on 18 September
-// 2026. The county publishes a rolling window of a few months, so top these up
-// when the list runs short. Add our own meetings here when we hold any.
+// The county board dates as the county's 2027 meeting schedule listed them on
+// 20 December 2026. The board holds no regular meeting on the first Tuesday of
+// January or of July. Top these up when the list runs short. Add our own meetings here when we hold any.
 const MEETINGS = [
-    ['when' => 'Oct 6, 2026',  'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
-    ['when' => 'Oct 20, 2026', 'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
-    ['when' => 'Nov 3, 2026',  'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
-    ['when' => 'Nov 17, 2026', 'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
-    ['when' => 'Dec 1, 2026',  'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
-    ['when' => 'Dec 15, 2026', 'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
+    ['when' => 'Jan 19, 2027', 'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
+    ['when' => 'Feb 2, 2027',  'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
+    ['when' => 'Feb 16, 2027', 'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
+    ['when' => 'Mar 2, 2027',  'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
+    ['when' => 'Mar 16, 2027', 'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
+    ['when' => 'Apr 6, 2027',  'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
+    ['when' => 'Apr 20, 2027', 'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
+    ['when' => 'May 4, 2027',  'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
+    ['when' => 'May 18, 2027', 'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
+    ['when' => 'Jun 1, 2027',  'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
+    ['when' => 'Jun 15, 2027', 'what' => 'Board of County Commissioners', 'where' => COUNTY_MEETING_PLACE, 'note' => '9:00 am'],
 ];
 
 // ---------------------------------------------------------------- helpers --
